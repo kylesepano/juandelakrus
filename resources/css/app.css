@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #152318;
+    color: #2a170f;
+    overflow-x: hidden;
+}
+
+.game-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 20% 10%, rgb(240 185 91 / .35), transparent 28%),
+        linear-gradient(135deg, #1e3a27, #101915 62%, #0a100d);
+}
+
+.game-frame {
+    width: min(100%, 1060px);
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 3px solid #7d4d2f;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f5dfaa, #dfbd74);
+    box-shadow: 0 18px 45px rgb(0 0 0 / .35);
+}
+
+.game-hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 70px;
+    padding: 8px 10px;
+    border: 2px solid #8f5b36;
+    border-radius: 6px;
+    background: rgb(255 244 203 / .72);
+}
+
+.game-hud img {
+    width: 132px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.game-hud strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.game-hud span {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+}
+
+.viewport {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    height: min(68vh, 640px);
+    min-height: 480px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 5px solid #3f2518;
+    border-radius: 6px;
+    background: #426f42;
+    box-shadow: inset 0 0 0 2px rgb(255 244 203 / .3);
+}
+
+.world-map {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: transform 170ms linear;
+    background-color: #4f8a50;
+    background-image:
+        linear-gradient(90deg, rgb(33 81 42 / .28) 1px, transparent 1px),
+        linear-gradient(rgb(33 81 42 / .28) 1px, transparent 1px),
+        radial-gradient(circle at 20% 24%, rgb(103 155 80 / .75), transparent 16%),
+        radial-gradient(circle at 74% 68%, rgb(63 119 68 / .65), transparent 20%);
+    background-size: 48px 48px, 48px 48px, 520px 420px, 620px 520px;
+}
+
+.path {
+    position: absolute;
+    background: #c99a5d;
+    box-shadow: inset 0 0 18px rgb(88 48 25 / .22);
+}
+
+.path-main {
+    left: 0;
+    top: 912px;
+    width: 2592px;
+    height: 128px;
+}
+
+.path-cross {
+    left: 1240px;
+    top: 300px;
+    width: 140px;
+    height: 1100px;
+}
+
+.river {
+    position: absolute;
+    left: 0;
+    top: 1450px;
+    width: 2592px;
+    height: 120px;
+    background: linear-gradient(180deg, #62bad4, #317fa6);
+    box-shadow: inset 0 10px 18px rgb(255 255 255 / .25);
+}
+
+.map-object {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+}
+
+.tree::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: -6px;
+    width: 34px;
+    height: 38px;
+    border-radius: 50% 50% 45% 45%;
+    background: #245f31;
+    box-shadow: 10px 8px 0 #2e773e, -8px 9px 0 #1f512b;
+}
+
+.tree::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 26px;
+    width: 9px;
+    height: 22px;
+    border-radius: 4px;
+    background: #684027;
+}
+
+.rock {
+    width: 34px;
+    height: 24px;
+    border-radius: 45% 55% 40% 50%;
+    background: #7e8175;
+    box-shadow: inset -8px -5px 0 rgb(60 61 54 / .3);
+}
+
+.house {
+    width: 62px;
+    height: 48px;
+    border: 3px solid #5b321f;
+    border-radius: 4px;
+    background: #9f6135;
+}
+
+.house::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: -18px;
+    width: 78px;
+    height: 26px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: #c17a34;
+}
+
+.chapel {
+    width: 82px;
+    height: 64px;
+    border: 3px solid #60412f;
+    border-radius: 5px;
+    background: #d8c08a;
+}
+
+.chapel::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: -38px;
+    width: 34px;
+    height: 42px;
+    border: 3px solid #60412f;
+    background: #e3d0a4;
+}
+
+.chapel::after {
+    content: "+";
+    position: absolute;
+    left: 34px;
+    top: -42px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #7a4b2e;
+}
+
+.sign {
+    width: 34px;
+    height: 26px;
+    border: 3px solid #55321e;
+    border-radius: 2px;
+    background: #b67836;
+}
+
+.sign::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 24px;
+    width: 7px;
+    height: 32px;
+    background: #55321e;
+}
+
+.juan-sprite {
+    position: absolute;
+    width: 58px;
+    height: 72px;
+    transform: translate(-50%, -100%);
+    transition: left 170ms linear, top 170ms linear;
+    z-index: 20;
+    filter: drop-shadow(0 8px 5px rgb(0 0 0 / .28));
+}
+
+.juan-sprite img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(74px, 1fr));
+    gap: 8px;
+    align-items: center;
+}
+
+.controls button {
+    min-height: 42px;
+    border: 2px solid #3d2417;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6f3e24, #3f2115);
+    color: #ffe9a7;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.controls p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 6px 2px 0;
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    .game-shell {
+        padding: 8px;
+    }
+
+    .viewport {
+        min-height: 420px;
+    }
+
+    .game-hud {
+        align-items: flex-start;
+    }
+
+    .game-hud img {
+        width: 96px;
+    }
+}

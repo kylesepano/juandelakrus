@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><style>
+            .bob{animation:bob 1.4s ease-in-out infinite;transform-origin:64px 72px}
+            .walk{animation:walkBob .55s ease-in-out infinite;transform-origin:64px 76px}
+            .attack{animation:lunge .65s ease-in-out infinite;transform-origin:64px 76px}
+            .hurt{animation:hurt .5s ease-in-out infinite;transform-origin:64px 76px}
+            .arm-l{animation:armSwing .55s ease-in-out infinite alternate;transform-origin:51px 59px}
+            .arm-r{animation:armSwing .55s ease-in-out infinite alternate-reverse;transform-origin:77px 59px}
+            .leg-l{animation:legSwing .55s ease-in-out infinite alternate;transform-origin:55px 96px}
+            .leg-r{animation:legSwing .55s ease-in-out infinite alternate-reverse;transform-origin:73px 96px}
+            .slash{animation:slashFlash .65s ease-in-out infinite;opacity:.2}
+            .enemy-idle{animation:bob 1.6s ease-in-out infinite;transform-origin:64px 70px}
+            .enemy-attack{animation:enemyStrike .75s ease-in-out infinite;transform-origin:64px 70px}
+            .enemy-defeated{animation:defeatedFade 1.8s ease-in-out infinite;transform-origin:64px 92px}
+            @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+            @keyframes walkBob{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(2px,-5px) rotate(1deg)}}
+            @keyframes lunge{0%,100%{transform:translateX(0)}45%{transform:translateX(8px) rotate(2deg)}}
+            @keyframes hurt{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+            @keyframes armSwing{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+            @keyframes legSwing{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+            @keyframes slashFlash{0%,100%{opacity:0;transform:translateX(-10px) rotate(-18deg)}45%{opacity:1;transform:translateX(8px) rotate(10deg)}}
+            @keyframes enemyStrike{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(-7px) rotate(-6deg)}}
+            @keyframes defeatedFade{0%,100%{opacity:.75;transform:scaleY(.8) translateY(12px)}50%{opacity:.45;transform:scaleY(.75) translateY(16px)}}
+        </style><rect width="128" height="128" rx="8" fill="#1d2b24"/><g class="enemy-attack" transform=" rotate(-8 64 64)"><path d="M28 93 C30 42 49 23 66 23 C91 23 103 48 99 96 C83 108 49 108 28 93Z" fill="#5b2d44" stroke="#f0c16b" stroke-width="3"/><circle cx="54" cy="54" r="4" fill="#ffd36d"/><circle cx="75" cy="54" r="4" fill="#ffd36d"/><path d="M42 78 Q64 88 86 78" stroke="#ffd36d" stroke-width="4" fill="none"/><path class="slash" d="M34 35 L98 84" stroke="#d34d3f" stroke-width="8" stroke-linecap="round"/></g><text x="64" y="118" text-anchor="middle" font-family="Arial" font-size="9" fill="#2b170e">Water Spirit Attack</text></svg>
